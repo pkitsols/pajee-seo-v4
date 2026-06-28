@@ -1,0 +1,24 @@
+PajeeSEO.online V4 Deployment Notes
+
+1. Upload this folder to GitHub.
+2. Import repository into Vercel.
+3. Add Vercel environment variables.
+4. Redeploy after adding/changing variables.
+5. Test backend health:
+   /api/seo?action=health
+6. Test PageSpeed directly:
+   /api/seo?action=pagespeed&url=https://example.com&strategy=mobile
+   /api/seo?action=pagespeed&url=https://example.com&strategy=desktop
+
+Why PageSpeed failed before:
+- Mobile + desktop were running in one long function request.
+- User-pasted http:// URLs could cause redirect/fetch problems.
+- Google API key restrictions can block server-side usage.
+- PageSpeed sometimes takes 20-50 seconds per strategy.
+
+V4 fix:
+- Separate mobile and desktop requests.
+- HTTPS normalization.
+- Exact error messages in frontend.
+- Retry without key when key restriction is detected.
+- Quota-friendly visibility module.

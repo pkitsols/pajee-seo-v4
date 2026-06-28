@@ -1,0 +1,13 @@
+{
+  "name": "pajeeseo-online-vercel-v4-debug",
+  "version": "4.0.0",
+  "private": true,
+  "description": "PajeeSEO.online live SEO audit tool with split PageSpeed diagnostics, quota-friendly SERP flow and Vercel API backend.",
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "vercel dev"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
